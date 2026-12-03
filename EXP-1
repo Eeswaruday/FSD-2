@@ -1,0 +1,21 @@
+const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+app.use((req,res, next) => { console.log("Middleware"); next(); }); app.get(/', (req,res) => res.send("Welcome to ExpressJS"));
+
+app.get('/user/:id', (req, res) => res.send("User ID:
+
+"+req.params.id));
+
+app.get('/search', (req,res) => res.send("Name: "+req.query.name));
+
+app.post('/data', (req,res) => res.send("Data Added"));
+
+app.put('/data', (req,res) => res.send("Data Updated"));
+
+app.delete('/data', (req,res) => res.send("Data Deleted"));
+
+app.listen(3000, () => console.log("Server running"));
