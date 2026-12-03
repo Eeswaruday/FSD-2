@@ -1,0 +1,15 @@
+const express = require('express');
+const session = require('express-session');
+const app = express();
+app.use(express.urlencoded({extended:true}));
+app.use(session({secret:'abc',resave:false,saveUninitialized:true})
+);
+app.get('/', (req,res) => res.send('<form method="post"><input
+name="user"><button>Login</button></form>'));
+app.post('/', (req,res) => {req.session.user=req.body.user;
+res.send("Login Successful");});
+app.get('/home', (req,res) => res.send("Welcome
+"+(req.session.user || "Guest")));
+app.get('/logout', (req,res) => {req.session.destroy();
+res.send("Logged Out");});
+app.listen(3000, () => console.log("Server running"));
