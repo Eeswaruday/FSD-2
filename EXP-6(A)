@@ -1,0 +1,15 @@
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+function App(props) {
+const [count, setCount] = useState(0);
+return (
+<div>
+<h2>Hello, {props.name}!</h2>
+<h3>Count: {count}</h3>
+<button onClick={() => setCount(count +
+1)}>Increment</button>
+</div>
+);
+}
+createRoot(document.getElementById('root')).render(<App
+name="React" />);
