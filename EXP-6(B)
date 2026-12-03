@@ -1,0 +1,14 @@
+import React from 'react';
+import './App.css';
+function App() {
+const student = {name:'Rahul', course:'ReactJS', age:22};
+return (
+<div className="card">
+<h1>Student Details</h1>
+<p>Name: {student.name}</p>
+<p>Course: {student.course}</p>
+<p>Age: {student.age}</p>
+</div>
+);
+}
+export default App;
